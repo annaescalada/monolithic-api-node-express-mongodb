@@ -1,0 +1,55 @@
+{
+	"name": "zazouback",
+	"version": "1.0.0",
+	"description": "ZazouBack",
+	"main": "index.js",
+	"scripts": {
+		"prebuild": "rimraf dist",
+		"build": "tsc",
+		"dev": "concurrently \"tsc --watch\" \"node --env-file=.env --watch dist/app.js\"",
+		"format": "prettier --write .",
+		"prestart": "npm run build",
+		"start": "node --env-file=.env.prod dist/app.js"
+	},
+	"keywords": [
+		"ESL",
+		"Node",
+		"TS",
+		"Decorators"
+	],
+	"dependencies": {
+		"@gets/shared": "workspace:*",
+		"body-parser": "^1.20.3",
+		"class-transformer": "^0.5.1",
+		"class-validator-jsonschema": "^5.0.1",
+		"cors": "^2.8.5",
+		"dayjs": "^1.11.13",
+		"express": "^4.21.1",
+		"jsonwebtoken": "^9.0.2",
+		"lodash": "^4.17.21",
+		"moment": "^2.30.1",
+		"multer": "^1.4.5-lts.1",
+		"mysql2": "^3.11.4",
+		"openapi3-ts": "4.4.0",
+		"rimraf": "^6.0.1",
+		"routing-controllers": "^0.10.4",
+		"routing-controllers-openapi": "^4.0.0",
+		"swagger-ui-express": "^5.0.1",
+		"typedi": "^0.10.0",
+		"uuid": "^11.0.2",
+		"zod": "3.24.3"
+	},
+	"devDependencies": {
+		"@types/body-parser": "^1.19.5",
+		"@types/express": "^5.0.0",
+		"@types/multer": "^1.4.12",
+		"@types/node": "^22.9.0",
+		"class-validator": "^0.14.1",
+		"concurrently": "9.1.2",
+		"nodemon": "^3.1.7",
+		"prettier": "^3.3.3",
+		"reflect-metadata": "^0.2.2",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.6.3"
+	}
+}
